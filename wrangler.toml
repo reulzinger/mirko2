@@ -1,0 +1,9 @@
+name = "mirko2"
+pages_build_output_dir = "."
+
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mirko2-db"
+database_id = "67a7e827-8fea-492b-be95-1b50b3dafdfc"
