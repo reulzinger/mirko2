@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zum Mirko – Gaststätte in Frankfurt-Gallus</title>
@@ -33,7 +34,6 @@
       position: absolute; inset: 0;
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
       opacity: 0;
       transform: scale(1);
       transition: opacity 1.8s ease, transform 12s linear;
@@ -52,11 +52,11 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255,255,255,0.12);
     }
-    .reveal {
+    .js .reveal {
       opacity: 0; transform: translateY(30px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body class="bg-[#FDF8F0] text-gray-800 font-sans antialiased">
@@ -73,7 +73,7 @@
           <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-[#8B1E1E] transition">Kontakt</a>
           <a href="#contact" class="bg-[#8B1E1E] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#6d1515] transition shadow-lg shadow-[#8B1E1E]/20">Tisch reservieren</a>
         </div>
-        <button id="menu-btn" class="md:hidden text-gray-700">
+        <button id="menu-btn" class="md:hidden text-gray-700" aria-label="Menü öffnen" aria-expanded="false">
           <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
@@ -150,7 +150,7 @@
   </section>
 
   <!-- About -->
-  <section id="about" class="py-20 md:py-28 bg-white">
+  <section id="about" class="py-20 md:py-28 bg-white scroll-mt-16 md:scroll-mt-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
         <div class="md:w-1/2 reveal">
@@ -178,7 +178,7 @@
   </section>
 
   <!-- Menu -->
-  <section id="menu" class="py-20 md:py-28 bg-[#FDF8F0]">
+  <section id="menu" class="py-20 md:py-28 bg-[#FDF8F0] scroll-mt-16 md:scroll-mt-20">
     <div class="max-w-4xl mx-auto px-6 text-center">
       <span class="text-[#8B1E1E] font-semibold tracking-widest text-xs uppercase reveal">Unsere Spezialitäten</span>
       <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 mt-3 mb-4 reveal" style="transition-delay:0.1s">Auszug aus der Karte</h2>
@@ -285,7 +285,7 @@
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="py-20 md:py-28 bg-white">
+  <section id="contact" class="py-20 md:py-28 bg-white scroll-mt-16 md:scroll-mt-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="text-center mb-16">
         <span class="text-[#8B1E1E] font-semibold tracking-widest text-xs uppercase reveal">Kontakt</span>
@@ -410,8 +410,12 @@
   </footer>
 
   <script>
-    document.getElementById('menu-btn')?.addEventListener('click', () => {
-      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileMenu?.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Menü öffnen' : 'Menü schließen');
     });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
