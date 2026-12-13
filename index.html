@@ -4,25 +4,10 @@
   <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zum Mirko – Gaststätte in Frankfurt-Gallus</title>
+  <title>Entwurf: Zum Mirko – Gaststätte in Frankfurt-Gallus</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="description" content="Gaststätte Zum Mirko in Frankfurt-Gallus. Saisonale Küche, Grillgerichte, frischer Fisch. Gemütliches Ambiente mit Terrasse. Jetzt reservieren!">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { red: '#8B1E1E', gold: '#D4AF37', cream: '#FDF8F0', dark: '#1A1110' }
-          },
-          fontFamily: {
-            serif: ['Playfair Display', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="css/styles.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     .hero {
@@ -60,6 +45,10 @@
   </style>
 </head>
 <body class="bg-[#FDF8F0] text-gray-800 font-sans antialiased">
+  <div class="relative z-[60] bg-[#D4AF37] text-[#1A1110] text-center text-sm px-4 py-2">
+    <strong>Entwurf</strong> von Hand &amp; Herd für die Gaststätte Zum Mirko – kein offizieller Auftritt des Restaurants.
+    Reservierungen bitte weiterhin telefonisch.
+  </div>
 
   <!-- Nav -->
   <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
@@ -109,11 +98,6 @@
         <a href="#contact" class="bg-[#8B1E1E] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#6d1515] transition shadow-xl shadow-[#8B1E1E]/20">Tisch reservieren</a>
         <a href="tel:06997390559" class="glass text-white px-8 py-3 rounded-full font-semibold hover:bg-white/20 transition">069 – 97 39 05 59</a>
       </div>
-      <div class="mt-6 flex items-center justify-center gap-2 text-[#D4AF37]">
-        <span>★★★★½</span>
-        <span class="text-white font-semibold">4.5</span>
-        <span class="text-gray-400 text-sm">(520 Google Bewertungen)</span>
-      </div>
     </div>
     <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-white/50 z-10">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
@@ -156,7 +140,7 @@
         <div class="md:w-1/2 reveal">
           <div class="relative">
             <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#8B1E1E]/10 rounded-2xl"></div>
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Restaurant Ambiente" class="relative z-10 rounded-2xl shadow-xl w-full h-80 md:h-96 object-cover">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Platzhalterfoto Ambiente" class="relative z-10 rounded-2xl shadow-xl w-full h-80 md:h-96 object-cover">
           </div>
         </div>
         <div class="md:w-1/2 reveal" style="transition-delay:0.15s">
@@ -266,7 +250,8 @@
   <section class="py-20 bg-white">
     <div class="max-w-6xl mx-auto px-6 text-center">
       <span class="text-[#8B1E1E] font-semibold tracking-widest text-xs uppercase reveal">Impressionen</span>
-      <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-3 mb-12 reveal" style="transition-delay:0.1s">Unser Ambiente</h2>
+      <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mt-3 mb-3 reveal" style="transition-delay:0.1s">Unser Ambiente</h2>
+      <p class="text-sm text-gray-500 mb-10">Platzhalterfotos – im fertigen Auftritt zeigen wir echte Bilder aus der Gaststätte.</p>
       <div class="grid md:grid-cols-3 gap-4">
         <div class="relative group overflow-hidden rounded-xl reveal">
           <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Gastraum" loading="lazy" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
@@ -348,7 +333,8 @@
         <div class="reveal" style="transition-delay:0.1s">
           <div class="bg-[#FDF8F0] p-8 md:p-10 rounded-2xl">
             <h3 class="text-2xl font-serif font-bold text-gray-900 mb-6 text-center">Tisch reservieren</h3>
-            <form id="reservation-form" class="space-y-4" action="/api/reserve" method="POST">
+            <p class="text-sm text-center text-gray-500 -mt-3 mb-4">Demo: Das Formular zeigt nur, wie die Reservierung später funktioniert. Es wird nichts gesendet oder gespeichert.</p>
+            <form id="reservation-form" class="space-y-4" novalidate>
               <div class="grid grid-cols-2 gap-4">
                 <div>
                   <label class="block text-sm text-gray-600 mb-1">Personen *</label>
@@ -378,7 +364,7 @@
               <button type="submit" class="w-full bg-[#8B1E1E] text-white py-3.5 rounded-xl font-semibold hover:bg-[#6d1515] transition shadow-lg shadow-[#8B1E1E]/20">
                 Reservierung anfragen
               </button>
-              <p id="form-success" class="hidden text-green-700 text-sm text-center">Vielen Dank! Wir melden uns zeitnah bei Ihnen.</p>
+              <p id="form-success" class="hidden text-green-700 text-sm text-center">Demo: So sähe die Bestätigung aus. In diesem Entwurf wurde nichts gesendet.</p>
               <p id="form-error" class="hidden text-red-600 text-sm text-center"></p>
             </form>
           </div>
@@ -389,7 +375,11 @@
 
   <!-- Map -->
   <section class="h-80 bg-gray-200">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.5!2d8.6225!3d50.0991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA1JzU2LjgiTiA4wrAzNycyMS4wIkU!5e0!3m2!1sde!2sde!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    <div id="map-consent" class="h-full flex flex-col items-center justify-center gap-3 text-center px-6 bg-[#1A1110] text-gray-300">
+      <p class="max-w-md text-sm">Beim Laden der Karte werden Daten an Google übertragen. Mehr dazu in der <a href="datenschutz.html" class="underline">Datenschutzerklärung</a>.</p>
+      <button type="button" id="map-load" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.5!2d8.6225!3d50.0991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA1JzU2LjgiTiA4wrAzNycyMS4wIkU!5e0!3m2!1sde!2sde!4v1" class="bg-[#8B1E1E] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6d1515] transition">Karte laden</button>
+      <a href="https://www.google.com/maps/search/?api=1&query=Sondershausenstr.+5,+60326+Frankfurt+am+Main" target="_blank" rel="noopener" class="text-sm underline">oder in Google Maps öffnen</a>
+    </div>
   </section>
 
   <!-- Footer -->
@@ -409,7 +399,9 @@
         </div>
       </div>
       <div class="border-t border-gray-800 mt-8 pt-8 text-center text-xs">
-        &copy; 2026 Gaststätte Zum Mirko
+        Unverbindlicher Entwurf von Hand &amp; Herd · Fotos sind Platzhalter ·
+        <a href="impressum.html" class="underline hover:text-white">Impressum</a> ·
+        <a href="datenschutz.html" class="underline hover:text-white">Datenschutz</a>
       </div>
     </div>
   </footer>
@@ -437,28 +429,20 @@
       btn.disabled = true;
       btn.textContent = 'Wird gesendet...';
 
-      const data = Object.fromEntries(new FormData(form));
-      try {
-        const res = await fetch('/api/reserve', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const json = await res.json();
-        if (json.success) {
-          success?.classList.remove('hidden');
-          form.reset();
-        } else {
-          error.textContent = json.error || 'Fehler beim Senden';
-          error?.classList.remove('hidden');
-        }
-      } catch {
-        error.textContent = 'Verbindungsfehler – bitte später erneut versuchen';
-        error?.classList.remove('hidden');
-      } finally {
+      // Demo-Modus: keine Übertragung, keine Speicherung
+      setTimeout(() => {
+        success?.classList.remove('hidden');
+        form.reset();
         btn.disabled = false;
         btn.textContent = 'Reservierung anfragen';
-      }
+      }, 400);
+    });
+
+    document.getElementById('map-load')?.addEventListener('click', (e) => {
+      const f = document.createElement('iframe');
+      f.src = e.currentTarget.dataset.src; f.width = '100%'; f.height = '100%';
+      f.style.border = '0'; f.loading = 'lazy'; f.title = 'Karte';
+      document.getElementById('map-consent').replaceWith(f);
     });
 
     // Ken Burns Slideshow
